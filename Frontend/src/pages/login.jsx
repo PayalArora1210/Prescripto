@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-const login = () => {
+const Login = () => {
 
   const [state, setState] = useState('Sign Up')
 
