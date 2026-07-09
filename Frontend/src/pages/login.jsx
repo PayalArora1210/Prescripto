@@ -16,8 +16,6 @@ const Login = () => {
 }
 
 
-  }
-
   return (
     <form onSubmit={onSubmitHandler} className='min-h-[80vh] flex items-center'>
       <div className='flex flex-col gap-3 m-auto items-start p-8 min-w-[340px] sm:min-w-96 border rounded-xl text-zinc-600 text-sm shadow-lg'>
@@ -52,6 +50,5 @@ const Login = () => {
 
     </form>
   )
-
-
+}
 export default Login
