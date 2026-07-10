@@ -24,6 +24,16 @@ const registerUser = async (req, res) => {
     if (password.length < 8) {
       return res.json({ success: false, message: "enter a strong password" });
     }
+    
+    // Check if user already exists
+    const existingUser = await userModel.findOne({ email });
+
+    if (existingUser) {
+    return res.json({
+    success: false,
+    message: "User already exists. Please login."
+  });
+}
 
     // hashing user password
     const salt = await bcrypt.genSalt(10);

@@ -5,7 +5,7 @@ import { AppContext } from "../context/AppContext";
 import { useNavigate } from "react-router-dom";
 const Login = () => {
 
-  const { backendUrl } = useContext(AppContext);
+  const { backendUrl, setToken } = useContext(AppContext);
 
   const navigate = useNavigate();
 
@@ -33,6 +33,7 @@ const Login = () => {
 
       if (data.success) {
         localStorage.setItem("token", data.token);
+        setToken(data.token); 
         toast.success("Account Created Successfully");
         navigate("/");
       } else {
@@ -51,6 +52,7 @@ const Login = () => {
 
       if (data.success) {
         localStorage.setItem("token", data.token);
+        setToken(data.token); 
         toast.success("Login Successful");
         navigate("/");
       } else {
