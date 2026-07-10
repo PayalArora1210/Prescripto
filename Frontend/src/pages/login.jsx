@@ -1,6 +1,13 @@
-import React, { useState } from 'react'
-
+import React, { useContext, useState } from "react";
+import axios from "axios";
+import { toast } from "react-toastify";
+import { AppContext } from "../context/AppContext";
+import { useNavigate } from "react-router-dom";
 const Login = () => {
+
+  const { backendUrl } = useContext(AppContext);
+
+  const navigate = useNavigate();
 
   const [state, setState] = useState('Sign Up')
 
@@ -9,11 +16,54 @@ const Login = () => {
   const [name, setName] = useState('')
 
   const onSubmitHandler = async (event) => {
-    event.preventDefault();
-    
-  console.log("Submitted");
-  console.log(name, email, password);
-}
+  event.preventDefault();
+
+  try {
+
+    if (state === "Sign Up") {
+
+      const { data } = await axios.post(
+        backendUrl + "/api/user/register",
+        {
+          name,
+          email,
+          password,
+        }
+      );
+
+      if (data.success) {
+        localStorage.setItem("token", data.token);
+        toast.success("Account Created Successfully");
+        navigate("/");
+      } else {
+        toast.error(data.message);
+      }
+
+    } else {
+
+      const { data } = await axios.post(
+        backendUrl + "/api/user/login",
+        {
+          email,
+          password,
+        }
+      );
+
+      if (data.success) {
+        localStorage.setItem("token", data.token);
+        toast.success("Login Successful");
+        navigate("/");
+      } else {
+        toast.error(data.message);
+      }
+
+    }
+
+  } catch (error) {
+    console.log(error);
+    toast.error(error.message);
+  }
+};
 
 
   return (
